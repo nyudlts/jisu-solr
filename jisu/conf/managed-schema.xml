@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<schema name="jisu-schema" version="1.6">
+
+  <fieldType name="string" class="solr.StrField" sortMissingLast="true" docValues="true" />
+  <fieldType name="pint" class="solr.IntPointField" docValues="true"/>
+
+  <fieldType name="plong" class="solr.LongPointField" docValues="true"/>
+
+  <fieldType name="text_general" class="solr.TextField" positionIncrementGap="100">
+    <analyzer type="index">
+      <tokenizer class="solr.StandardTokenizerFactory"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer class="solr.StandardTokenizerFactory"/>
+      <filter class="solr.LowerCaseFilterFactory"/>
+    </analyzer>
+  </fieldType>
+
+
+  <field name="_version_" type="plong" indexed="true" stored="true" multiValued="false" />
+
+  <field name="id" type="string" indexed="true" stored="true" required="true" />
+  <field name="href" type="string" indexed="true" stored="true" />
+  <field name="content" type="text_general" indexed="true" stored="true" />
+  <field name="chars" type="pint" indexed="true" stored="true" />
+  <field name="chapterTitle" type="string" indexed="true" stored="true" />
+  <field name="bookTitle" type="string" indexed="true" stored="true" />
+  <field name="bookID" type="string" indexed="true" stored="true" />
+
+
+  <uniqueKey>id</uniqueKey>
+
+</schema>
