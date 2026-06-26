@@ -1,0 +1,14 @@
+services:
+  solr9:
+    image: solr:9
+    container_name: solr9-test
+    # user: root
+    environment:
+      - SOLR_LOGS_DIR=/tmp
+    ports:
+      - "8983:8983"
+    volumes:
+      # Mounts your local core folder directly into Solr's home directory
+      - ./jisu:/var/solr/data/jisu
+    # Overrides the default container start to run as --user-managed instead of cloud
+    command: ["solr-foreground", "--user-managed"]
